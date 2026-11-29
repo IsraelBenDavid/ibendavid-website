@@ -517,8 +517,48 @@ summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .samples-head .lead { max-width: 40em; margin: 0 auto; color: var(--muted); font-size: 19px; line-height: 1.45; }
 .gal-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 26px; margin: 22px 0 30px; }
 .gal-controls .picker { margin: 0; }
-.sv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 26px; }
-.samples[data-mode="sbs"] .sv-grid { grid-template-columns: minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+/* result carousels (site.js, Carousel): one video at a time. Every slide sits in the same grid cell, so the stage is
+   as tall as its tallest slide; --car-h caps that height and --car-ar (the narrowest video's width / height, set by
+   site.js) sizes the carousel so that this video then fills the width exactly. */
+.car { --car-h: min(66svh, 760px); max-width: min(100%, calc(var(--car-h) * var(--car-ar, 1.7778))); margin: 0 auto; }
+.samples[data-mode="sbs"] .car { max-width: min(100%, calc(var(--car-h) * var(--car-ar, 1.7778) * 2)); }
+.car-stage { display: grid; grid-template-columns: minmax(0, 1fr); touch-action: pan-y pinch-zoom; }
+.car-stage > .sv { grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+.car-stage > .sv.is-current { z-index: 1; opacity: 1; visibility: visible; transition: opacity .3s ease; }
+.car .sv-box { width: min(100%, calc(var(--car-h) * var(--ar, 1.7778))); margin: 0 auto; }
+.car .sv[data-mode="sbs"] .sv-box { width: min(100%, calc(var(--car-h) * var(--ar2, 3.5556))); }
+.car-bar { display: flex; align-items: flex-start; gap: 12px 32px; margin-top: 14px; }
+.car-caps { display: grid; flex: 1 1 auto; min-width: 0; }
+.car-cap { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+.car-cap.is-current { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+.car-cap .sv-meta { display: block; margin-bottom: 3px; color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: .01em; }
+.car-cap .sv-text { display: block; max-width: 62em; color: var(--muted); font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.car-ctl { display: flex; flex: none; align-items: center; gap: 6px; }
+.car-ctl[hidden], .car-thumbs[hidden] { display: none; }
+.car-count { min-width: 3.6em; margin-right: 8px; color: var(--muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.car-btn {
+  display: grid; width: 38px; height: 38px; padding: 0; place-items: center; appearance: none;
+  border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: transparent; cursor: pointer;
+}
+.car-btn:hover { background: var(--hover); }
+.car-next { border-color: var(--ink); color: var(--bg); background: var(--ink); }
+.car-next:hover { background: var(--btn-hover); }
+.car-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.car-thumbs { margin-top: 16px; padding: 4px 3px 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; position: relative; }
+.car-thumbs-in { display: flex; gap: 10px; width: max-content; margin: 0 auto; }
+.car-thumb {
+  position: relative; flex: none; width: 88px; aspect-ratio: 16 / 9; padding: 0; appearance: none; border: 0; border-radius: 6px;
+  background: var(--panel); cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .15s ease;
+}
+.car-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; opacity: .6; transition: opacity .15s ease; }
+.car-thumb:hover img { opacity: .85; }
+.car-thumb[aria-current="true"] { outline-color: var(--ink); }
+.car-thumb[aria-current="true"] img { opacity: 1; }
+.car-thumb:focus-visible { outline-color: var(--blue); }
+.car-thumb-n { position: absolute; inset: 0; display: none; place-items: center; color: var(--muted); font: 600 12px/1 var(--font); }
+.car-thumb.no-img img { visibility: hidden; }
+.car-thumb.no-img .car-thumb-n { display: grid; }
+@media (prefers-reduced-motion: reduce) { .car-stage > .sv, .car-stage > .sv.is-current, .car-cap, .car-cap.is-current, .car-thumb, .car-thumb img { transition: none; } }
 .gal-empty { color: var(--muted); text-align: center; font-size: 15px; }
 
 /* comparisons: one baseline beside StereoGraft */
@@ -601,7 +641,7 @@ body.lb-open { overflow: hidden; }
   .site-header { padding-top: 56px; }
   .site-header .theme-btn { top: 12px; right: 12px; }
   .tldr { font-size: 22px; }
-  .sv-grid, .cmp-pair { grid-template-columns: minmax(0, 1fr); }
+  .cmp-pair { grid-template-columns: minmax(0, 1fr); }
   .cmp-sec .wrap-wide { width: calc(100% - 32px); }
   .cmp-examples { gap: 10px; }
   .cmp-examples { flex-wrap: nowrap; gap: 8px; margin: 20px 0 18px; }
@@ -617,6 +657,15 @@ body.lb-open { overflow: hidden; }
   .cmp-fine { text-align: left; }
   .samples { padding: 54px 0 40px; }
   .samples-head .lead { font-size: 17px; }
+  .car { --car-h: min(62svh, 560px); }
+  .car-bar { flex-wrap: wrap; margin-top: 12px; }
+  .car-caps { flex-basis: 100%; }
+  .car-ctl { width: 100%; }
+  .car-count { min-width: 0; margin-right: auto; text-align: left; }
+  .car-cap .sv-text { font-size: 14.5px; }
+  .car-thumbs { margin-top: 10px; }
+  .car-thumbs-in { gap: 8px; }
+  .car-thumb { width: 68px; }
   .lb { padding: 12px; }
   .lb video { max-width: calc(100vw - 24px); max-height: calc(100vh - 100px); }
 }

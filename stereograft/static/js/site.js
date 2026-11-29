@@ -1,4 +1,4 @@
-/* StereoGraft page: config rendering, theme, the anaglyph / side-by-side switch, stereo video slots, galleries,
+/* StereoGraft page: config rendering, theme, the anaglyph / side-by-side switch, stereo video slots, result carousels,
    comparisons, lightbox, top bar, scroll reveal, BibTeX copy. */
 (function () {
   "use strict";
@@ -197,7 +197,7 @@
   Slot.prototype.pause = function () { this.playing = false; this.v.pause(); };
   Slot.prototype.viewChanged = function () {
     if (!this.refreshMode()) { return; }
-    this.setPoster();
+    if (this.posterOn !== false) { this.setPoster(); }     /* carousels fetch posters only for the slides around the current one */
     this.el.classList.remove("is-missing");
     if (!this.loaded) { return; }
     if (this.missing[this.mode]) { this.v.removeAttribute("src"); this.el.classList.remove("is-ready"); return; }
@@ -282,13 +282,195 @@
     return out;
   }
 
+  /* ------------------------------------------------------------------ result carousels (text-to-stereo, video-to-stereo)
+     One video at a time. Every slide of the current filter sits in the same grid cell, so the stage is as tall as the
+     tallest of them and the page does not move between slides; the captions are stacked the same way under it.
+     Only the current slide loads its video (and only near the viewport) and plays it (only while it is visible); the
+     slides on either side fetch their posters, the rest fetch nothing. No auto-advance: a slide changes only when asked. */
+  var ICON_PREV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>';
+  var ICON_NEXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
+  var THUMB_AR = 16 / 9;                                     /* keep in step with .car-thumb in index.css */
+  var carN = 0;
+
+  function Carousel(host, list, name) {
+    var self = this, n = list.length, uid = "car" + (++carN);
+    this.n = n; this.i = 0; this.near = !("IntersectionObserver" in window); this.seen = this.near;
+    this.slots = []; this.caps = []; this.thumbs = []; this.swiped = 0; this.imgs = false;
+
+    var el = (this.el = h("div", "car" + (n < 2 ? " is-single" : "")));
+    el.setAttribute("role", "region");
+    el.setAttribute("aria-roledescription", "carousel");
+    el.setAttribute("aria-label", name);
+    var stage = (this.stage = h("div", "car-stage"));
+    stage.id = uid + "-stage";
+    var bar = h("div", "car-bar");
+    var caps = h("div", "car-caps");
+    var ctl = (this.ctl = h("div", "car-ctl"));
+    var row = (this.row = h("div", "car-thumbs"));
+    var rowIn = h("div", "car-thumbs-in");
+    rowIn.setAttribute("role", "group"); rowIn.setAttribute("aria-label", "Videos in this section");
+    row.appendChild(rowIn);
+
+    /* the narrowest video decides the carousel's width: at the height cap it then fills the width exactly */
+    el.style.setProperty("--car-ar", String(Math.min.apply(null, list.map(function (o) { return o.ar || 16 / 9; }))));
+
+    list.forEach(function (o, k) {
+      var s = new Slot(o);
+      s.posterOn = false;
+      s.el.classList.add("car-slide");
+      s.el.setAttribute("role", "group");
+      s.el.setAttribute("aria-roledescription", "slide");
+      s.el.setAttribute("aria-label", (k + 1) + " of " + n + (o.meta ? ": " + o.meta : ""));
+      var fc = $("figcaption", s.el), cap = h("div", "car-cap");
+      cap.id = uid + "-cap" + k;
+      if (fc) { while (fc.firstChild) { cap.appendChild(fc.firstChild); } fc.remove(); s.el.setAttribute("aria-describedby", cap.id); }
+      stage.appendChild(s.el); caps.appendChild(cap);
+      self.slots.push(s); self.caps.push(cap);
+
+      var t = h("button", "car-thumb");
+      t.type = "button";
+      t.setAttribute("aria-label", "Video " + (k + 1) + " of " + n + (o.meta ? ", " + o.meta : ""));
+      t.setAttribute("aria-controls", stage.id);
+      var im = document.createElement("img");
+      im.alt = ""; im.decoding = "async"; im.draggable = false;
+      im.setAttribute("data-src", s.url.psbs);              /* the left half of the side-by-side poster: the plain left view */
+      var r = o.ar || 16 / 9;
+      im.style.objectPosition = (100 * SG.clamp((r - THUMB_AR) / (2 * (2 * r - THUMB_AR)), 0, 0.5)).toFixed(2) + "% 50%";
+      im.addEventListener("error", function () { t.classList.add("no-img"); });
+      t.appendChild(im);
+      t.appendChild(h("span", "car-thumb-n", String(k + 1)));
+      t.addEventListener("click", function () { self.go(k); });
+      rowIn.appendChild(t); self.thumbs.push(t);
+    });
+
+    var count = (this.count = h("span", "car-count"));
+    count.setAttribute("aria-hidden", "true");
+    var live = (this.live = h("span", "sr-only"));
+    live.setAttribute("aria-live", "polite"); live.setAttribute("aria-atomic", "true");
+    function arrow(cls, label, icon, d) {
+      var b = h("button", "car-btn " + cls);
+      b.type = "button"; b.innerHTML = icon;
+      b.setAttribute("aria-label", label); b.setAttribute("aria-controls", stage.id);
+      b.addEventListener("click", function () { self.go(self.i + d); });
+      return b;
+    }
+    ctl.appendChild(count);
+    ctl.appendChild(arrow("car-prev", "Previous video", ICON_PREV, -1));
+    ctl.appendChild(arrow("car-next", "Next video", ICON_NEXT, 1));
+    ctl.appendChild(live);
+    bar.appendChild(caps); bar.appendChild(ctl);
+    el.appendChild(stage); el.appendChild(bar); el.appendChild(row);
+    if (n < 2) { ctl.hidden = true; row.hidden = true; }
+    host.appendChild(el);
+
+    /* keyboard: left / right anywhere inside the carousel; Home / End on the thumbnails (one tab stop, roving) */
+    el.addEventListener("keydown", function (e) {
+      if (self.n < 2 || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
+      var onThumb = !!(e.target.classList && e.target.classList.contains("car-thumb")), to = null;
+      if (e.key === "ArrowLeft") { to = self.i - 1; }
+      else if (e.key === "ArrowRight") { to = self.i + 1; }
+      else if (onThumb && e.key === "Home") { to = 0; }
+      else if (onThumb && e.key === "End") { to = self.n - 1; }
+      if (to === null) { return; }
+      e.preventDefault();
+      self.go(to, onThumb);
+    });
+
+    /* swipe on the stage; vertical drags still scroll the page (touch-action: pan-y in the CSS) */
+    var sx = 0, sy = 0, st = 0, track = false;
+    stage.addEventListener("touchstart", function (e) {
+      track = self.n > 1 && e.touches.length === 1;
+      if (track) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }
+    }, { passive: true });
+    stage.addEventListener("touchcancel", function () { track = false; }, { passive: true });
+    stage.addEventListener("touchend", function (e) {
+      if (!track) { return; }
+      track = false;
+      var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > 1.4 * Math.abs(dy) && Date.now() - st < 1000) {
+        self.swiped = Date.now();
+        self.go(self.i + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+    stage.addEventListener("click", function (e) {        /* a swipe must not also open the viewer */
+      if (Date.now() - self.swiped < 600) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+
+    if (!this.near) {
+      this.ioNear = new IntersectionObserver(function (es) { es.forEach(function (e) { self.near = e.isIntersecting; self.wake(); }); },
+        { rootMargin: "600px 0px 600px 0px" });
+      this.ioSeen = new IntersectionObserver(function (es) { es.forEach(function (e) { self.seen = e.isIntersecting; self.wake(); }); },
+        { threshold: 0.45 });
+      this.ioNear.observe(el); this.ioSeen.observe(stage);
+    }
+    this.show(null, false);
+  }
+  Carousel.prototype.go = function (k, focusThumb) {
+    var n = this.n;
+    if (n < 2) { return; }
+    k = ((k % n) + n) % n;                                   /* wraps: next after the last is the first */
+    if (k !== this.i) {
+      var old = this.slots[this.i];
+      this.i = k;
+      this.show(old, true);
+    }
+    if (focusThumb) { this.thumbs[k].focus(); }
+  };
+  Carousel.prototype.show = function (old, user) {
+    var self = this, k = this.i, n = this.n;
+    this.slots.forEach(function (s, j) {
+      var on = j === k, d = Math.abs(j - k);
+      s.el.classList.toggle("is-current", on);
+      s.el.inert = !on;
+      s.el.setAttribute("aria-hidden", on ? "false" : "true");
+      self.caps[j].classList.toggle("is-current", on);
+      self.caps[j].setAttribute("aria-hidden", on ? "false" : "true");
+      self.thumbs[j].setAttribute("aria-current", on ? "true" : "false");
+      self.thumbs[j].tabIndex = on ? 0 : -1;
+      s.posterOn = on || d === 1 || d === n - 1;             /* the current slide and its two neighbours */
+    });
+    if (old && old !== this.slots[k]) { old.unload(); }
+    this.count.textContent = (k + 1) + " / " + n;
+    if (user) { this.live.textContent = "Video " + (k + 1) + " of " + n; }
+    this.wake();
+    this.reveal(this.thumbs[k], user);
+  };
+  /* bring the current thumbnail into its row, scrolling only the row */
+  Carousel.prototype.reveal = function (t, smooth) {
+    var row = this.row;
+    if (!t || row.scrollWidth <= row.clientWidth + 1) { return; }
+    var left = t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2;
+    left = SG.clamp(left, 0, row.scrollWidth - row.clientWidth);
+    if (row.scrollTo) { row.scrollTo({ left: left, behavior: smooth && !SG.reduced ? "smooth" : "auto" }); } else { row.scrollLeft = left; }
+  };
+  /* apply near / seen: load the current video near the viewport, play it while visible */
+  Carousel.prototype.wake = function () {
+    var cur = this.slots[this.i];
+    if (!cur) { return; }
+    if (!this.near) { cur.unload(); return; }
+    if (!this.imgs) {
+      this.imgs = true;
+      this.thumbs.forEach(function (t) { var im = t.firstChild; im.src = im.getAttribute("data-src"); });
+      this.reveal(this.thumbs[this.i], false);
+    }
+    this.slots.forEach(function (s) { if (s.posterOn && s !== cur) { s.refreshMode(); s.setPoster(); } });
+    cur.load();
+    if (this.seen) { cur.play(); } else { cur.pause(); }
+  };
+  Carousel.prototype.destroy = function () {
+    if (this.ioNear) { this.ioNear.disconnect(); this.ioSeen.disconnect(); }
+    this.slots.forEach(function (s) { s.destroy(); });
+    this.slots = [];
+    this.el.remove();
+  };
+
   function Gallery(section, items, kind) {
     var self = this;
     this.section = section; this.items = items || []; this.kind = kind;
     section.setAttribute("data-view-scope", "");
-    this.grid = $("[data-grid]", section);
+    this.host = $("[data-carousel]", section);
     this.filters = {};
-    this.slots = [];
+    this.car = null;
     $$("[data-filter]", section).forEach(function (el) {
       var key = el.getAttribute("data-filter");
       var vals = uniq(self.items, key);
@@ -300,26 +482,22 @@
   }
   Gallery.prototype.render = function () {
     var self = this;
-    this.slots.forEach(function (s) { s.destroy(); });
-    this.slots = [];
-    this.grid.innerHTML = "";
+    if (this.car) { this.car.destroy(); this.car = null; }
+    this.host.innerHTML = "";
     var shown = this.items.filter(function (it) {
       return Object.keys(self.filters).every(function (k) { return !self.filters[k] || it[k] === self.filters[k]; });
     });
-    if (!shown.length) { this.grid.appendChild(h("p", "gal-empty", "No examples yet.")); return; }
-    shown.forEach(function (it) {
+    if (!shown.length) { this.host.appendChild(h("p", "gal-empty", "No examples yet.")); return; }
+    var list = shown.map(function (it) {
       var bb = BACKBONE[it.backbone] || it.backbone || "";
       var meta = [bb, it.res].filter(Boolean).join(" · ");
-      var o = self.kind === "t2s"
+      return self.kind === "t2s"
         ? { base: "media/t2s/" + it.id, ar: it.ar, label: "Text-to-stereo, " + meta, phTitle: "Text-to-stereo · " + meta,
             meta: meta, text: it.prompt || "", quote: true, textPlaceholder: "Prompt of this example", files: it.files }
         : { base: "media/v2s/" + it.id, ar: it.ar, label: "Video-to-stereo, " + meta, phTitle: "Video-to-stereo · " + meta,
             meta: meta, text: it.source || "", textPlaceholder: "Source of the input video", files: it.files };
-      var s = new Slot(o);
-      self.grid.appendChild(s.el);
-      self.slots.push(s);
-      watch(s);
     });
+    this.car = new Carousel(this.host, list, this.kind === "t2s" ? "Text-to-stereo results" : "Video-to-stereo results");
   };
 
   var galleries = [];

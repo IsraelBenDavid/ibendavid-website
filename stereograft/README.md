@@ -39,6 +39,12 @@ Every slot plays an anaglyph file and a side-by-side file. The page switches bet
 Videos load only near the viewport, play only while visible, and open in a full-window viewer on click. A slot stays a
 grey placeholder until its file exists, so the files can be added one at a time.
 
+The text-to-stereo and video-to-stereo results are carousels: one video at a time, at its own aspect ratio, with
+previous / next buttons, a row of thumbnails (the left half of each `<id>_sbs.jpg` poster), the arrow keys and swipe.
+Only the current video loads and plays; the posters of its two neighbours are fetched ahead. The stage is as tall as the
+tallest video of the current filter, so the page does not move between slides. With a single video the navigation is
+hidden. Picking a backbone or resolution rebuilds the carousel from its first video.
+
 Naming: `media/<section>/<id>_anaglyph.mp4` and `media/<section>/<id>_sbs.mp4`. Optional posters, shown before the
 video loads, are `<id>_anaglyph.jpg` and `<id>_sbs.jpg` (`posterExt` in the config switches the extension to `webp`).
 An entry may instead give explicit paths: `files: { a: "...", s: "...", pa: "...", ps: "..." }`.
