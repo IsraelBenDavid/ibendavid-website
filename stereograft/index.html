@@ -126,7 +126,7 @@ try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { docu
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/index.css?v=9">
+<link rel="stylesheet" href="static/css/index.css?v=10">
 <link rel="stylesheet" href="static/css/intro.css?v=1">
 <script defer src="static/js/util.js?v=1"></script>
 <script defer src="static/js/site.js?v=8"></script>
@@ -136,7 +136,7 @@ try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { docu
 <script defer src="static/js/v2s.js?v=5"></script>
 <script defer src="static/js/compare.js?v=5"></script>
 <script defer src="static/js/scores.js?v=1"></script>
-<script defer src="static/js/intro.js?v=1"></script>
+<script defer src="static/js/intro.js?v=2"></script>
 </head>
 <body>
 
@@ -171,7 +171,7 @@ try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { docu
     </button>
     <div class="wrap">
       <!-- class "ana": printed as a red-cyan anaglyph of itself; data-text feeds the second copy (CSS ::after, empty alt text, so screen readers read the title once); site.js keeps it equal to the text -->
-      <h1><span class="name ana" data-text="StereoGraft">StereoGraft</span><span class="sub">Training-Free Text-To-Stereo Video Generation Via Stereo Branching</span></h1>
+      <h1><span class="name ana" data-text="StereoGraft">StereoGraft</span><span class="glasses" aria-hidden="true"><svg viewBox="0 0 120 46" focusable="false"><path class="g-temple" d="M7 15H2.5M113 15h4.5"/><rect class="g-lens g-l" x="7" y="7" width="45" height="30" rx="10"/><rect class="g-lens g-r" x="68" y="7" width="45" height="30" rx="10"/><path class="g-bridge" d="M52 18.5c4.6-5.2 11.4-5.2 16 0"/></svg></span><span class="sub">Training-Free Text-To-Stereo Video Generation Via Stereo Branching</span></h1>
       <p class="authors" id="authors"></p>
       <p class="affiliations" id="affiliations"></p>
       <p class="author-notes" id="author-notes" hidden></p>
@@ -197,7 +197,7 @@ try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { docu
     <div class="wrap">
       <div class="hero-teaser" id="teaser-slot"></div>
       <p class="tldr">We turn a frozen text-to-video model into a stereo video generator by branching the right view from the left view's sampling trajectory.</p>
-      <details class="hero-abstract">
+      <details class="hero-abstract" open>
         <summary>Abstract</summary>
         <p>
           Stereoscopic video generation requires two views that agree on shared surfaces while coherently synthesizing regions visible

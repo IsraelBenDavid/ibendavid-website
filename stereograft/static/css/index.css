@@ -135,6 +135,18 @@ summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   display: block; width: max-content; max-width: 100%; margin: 0 auto;
   font-size: clamp(44px, 14vw, 148px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.98;
 }
+/* red-cyan glasses between the wordmark and the subtitle: left lens red, right lens cyan, as worn */
+.site-header h1 .glasses { display: block; width: clamp(52px, 5.4vw, 84px); margin: 0.42em auto 0; line-height: 0; font-size: clamp(18px, 2vw, 30px); }
+.site-header h1 .glasses svg { display: block; width: 100%; height: auto; overflow: visible; }
+.site-header h1 .glasses .g-lens { stroke: var(--ink); stroke-width: 3.2; }
+.site-header h1 .glasses .g-l { fill: var(--ana-red); fill-opacity: 0.88; }
+.site-header h1 .glasses .g-r { fill: var(--ana-cyan); fill-opacity: 0.88; }
+.site-header h1 .glasses :is(.g-bridge, .g-temple) { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+.site-header h1 .glasses + .sub { margin-top: 0.42em; }
+@media (forced-colors: active) {
+  .site-header h1 .glasses .g-lens, .site-header h1 .glasses :is(.g-bridge, .g-temple) { stroke: CanvasText; }
+  .site-header h1 .glasses :is(.g-l, .g-r) { fill: Canvas; }
+}
 .site-header h1 .sub {
   display: block; max-width: 30em; margin: 0.55em auto 0; text-wrap: balance;
   font-size: clamp(18px, 2vw, 30px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink);

@@ -123,7 +123,7 @@
       var nr = rel(name.getBoundingClientRect(), o), fs = parseFloat(getComputedStyle(name).fontSize) || 0;
       H = union(H, { x: nr.x - 0.06 * fs, y: nr.y, w: nr.w + 0.12 * fs, h: nr.h });
     }
-    ["h1 .sub", "#authors", "#affiliations", "#author-notes", "#venue", "#links"].forEach(function (s) {
+    ["h1 .glasses", "h1 .sub", "#authors", "#affiliations", "#author-notes", "#venue", "#links"].forEach(function (s) {
       H = union(H, inkRect(wrap.querySelector(s), o));
     });
     if (!H) { H = rel(wrap.getBoundingClientRect(), o); }
