@@ -31,6 +31,9 @@
   --warp-mark: #f98e09;
   --arrow: #5f6874;
   --lb: #111113;
+  --sc-ours: #0071e3;   /* quantitative comparison: StereoGraft */
+  --sc-dag: #b45309;    /* DissolveStereo on our backbone */
+  --sc-base: #8e8e93;   /* the other baselines (de-emphasised neutral) */
   color-scheme: light;
 }
 
@@ -51,6 +54,9 @@
   --right-tint: #12343a;
   --arrow: #9aa3ad;
   --lb: #08080a;
+  --sc-ours: #3d95f7;   /* stepped down from --blue to stay inside the dark lightness band */
+  --sc-dag: #d9822b;
+  --sc-base: #6e6e73;
   color-scheme: dark;
 }
 
@@ -678,3 +684,95 @@ body.lb-open { overflow: hidden; }
   .topbar .theme-btn { display: none; }
 }
 
+/* ---------------------------------------------------------------- quantitative comparison (scores)
+   Two line charts drawn by static/js/scores.js as inline SVG. Every colour is a token, so a theme switch needs no redraw;
+   text always wears --ink / --muted, never a series colour. No animation and no transition anywhere in this block. */
+.scores-sec .wrap-wide { width: min(76vw, 1240px); }
+.sc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 640px; margin: 0 auto; }
+@media (min-width: 1100px) {
+  .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; row-gap: 0; max-width: 1180px; }
+  /* titles, subtitles and legends align, so both plots start at the same y */
+  .sc-col { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
+}
+.sc-col { min-width: 0; }
+.sc-title { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+.sc-sub { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.sc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 6px; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+.sc-key[hidden] { display: none; }   /* scores.js shows the legend only when it draws the chart */
+.sc-key li { display: inline-flex; align-items: center; gap: 7px; }
+.sc-key li.o { color: var(--ink); font-weight: 600; }
+.sc-key i { width: 16px; height: 2px; border-radius: 1px; }
+.sc-key .o i { background: var(--sc-ours); }
+.sc-key .d i { background: var(--sc-dag); }
+.sc-key .b i { background: var(--sc-base); }
+.sc-fig { margin: 0; min-width: 0; }
+.sc-plot { position: relative; touch-action: pan-y; border-radius: 6px; outline: none; }
+.sc-plot:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.sc-plot svg { display: block; overflow: visible; font-family: var(--font); }
+.sc-grid-l { stroke: var(--hair); stroke-width: 1; shape-rendering: crispEdges; }
+.sc-grid-l.is-zero { stroke: var(--line); }   /* a true 0 baseline, one step darker than the gridlines */
+.sc-tick, .sc-axt { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sc-ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sc-ln.o { stroke: var(--sc-ours); }
+.sc-ln.d { stroke: var(--sc-dag); }
+.sc-ln.b { stroke: var(--sc-base); }
+.sc-dt { stroke: var(--bg); stroke-width: 2; }
+.sc-dt.o { fill: var(--sc-ours); }
+.sc-dt.d { fill: var(--sc-dag); }
+.sc-dt.b { fill: var(--sc-base); }
+.sc-lab { fill: var(--ink); font-size: 13px; }
+.sc-lab.is-base { fill: var(--muted); }
+.sc-lab.is-ours { font-weight: 600; }
+.sc-lead { stroke: var(--line); stroke-width: 1; }
+.sc-cross { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
+.sc-tip {
+  position: absolute; z-index: 2; pointer-events: none; min-width: 190px; padding: 9px 11px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--card); box-shadow: 0 6px 22px -10px rgb(0 0 0 / .25); font-size: 12.5px; line-height: 1.35;
+}
+.sc-tip[hidden] { display: none; }
+.sc-tip .h { margin: 0 0 5px; color: var(--muted); font-weight: 600; }
+.sc-tip .r { display: grid; grid-template-columns: 14px auto 1fr; align-items: center; gap: 8px; }
+.sc-tip .r i { width: 12px; height: 2px; }
+.sc-tip .r i.o { background: var(--sc-ours); }
+.sc-tip .r i.d { background: var(--sc-dag); }
+.sc-tip .r i.b { background: var(--sc-base); }
+.sc-tip .r b { min-width: 6.4ch; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.sc-tip .r span { color: var(--muted); }
+.sc-cap { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; text-wrap: pretty; }
+.sc-cap strong { color: var(--ink); font-weight: 600; }
+.sc-table { margin-top: 12px; font-size: 13.5px; }
+.sc-table summary { width: max-content; color: var(--ink); font-weight: 600; cursor: pointer; }
+.sc-tw { overflow-x: auto; margin-top: 10px; }
+.sc-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sc-table th, .sc-table td { padding: 4px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--hair); }
+/* row headers are NOT bold, so bold only ever means "best" */
+.sc-table th[scope="row"], .sc-table thead th:first-child { text-align: left; font-weight: 450; color: var(--ink); }
+.sc-table thead th { color: var(--muted); font-weight: 600; }
+.sc-table .grp th { padding-top: 10px; text-align: left; color: var(--muted); font-style: italic; font-weight: 500; }
+.sc-table td.best { font-weight: 650; color: var(--ink); }
+.sc-tn { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+/* where a table is wider than its column (phones, and two columns below about 1300 px), it scrolls sideways inside
+   .sc-tw while the method names, the Method header and each setting label stay in view */
+.sc-table th[scope="row"], .sc-table thead th:first-child { position: sticky; left: 0; background: var(--bg); }
+.sc-table .grp span { position: sticky; left: 8px; display: inline-block; }
+@media (max-width: 860px) {
+  /* this block comes after the phone block above, where an equal-specificity rule would otherwise win */
+  .scores-sec .wrap-wide { width: calc(100% - 32px); }
+  .sc-grid { gap: 44px; max-width: none; }
+}
+@media (max-width: 560px) {
+  .sc-lab { font-size: 12px; }
+  .sc-cap { font-size: 14px; }
+}
+@media (forced-colors: active) {
+  /* prefixed with .sc-plot so these outrank the per-series .sc-ln.o / .sc-dt.o rules above */
+  .sc-plot .sc-ln { stroke: CanvasText; }
+  .sc-plot .sc-ln.o { stroke-width: 3; }
+  .sc-plot .sc-ln.d { stroke-dasharray: 6 4; }
+  .sc-plot .sc-dt { fill: CanvasText; stroke: Canvas; }
+  /* the legend and tooltip keys show the same thick / dashed / plain encoding as the lines */
+  .sc-key i, .sc-tip .r i { forced-color-adjust: none; height: 0; border-top: 2px solid CanvasText; }
+  .sc-key .o i, .sc-key .d i, .sc-key .b i, .sc-tip .r i.o, .sc-tip .r i.d, .sc-tip .r i.b { background: none; }
+  .sc-key .o i, .sc-tip .r i.o { border-top-width: 3px; }
+  .sc-key .d i, .sc-tip .r i.d { border-top-style: dashed; }
+}

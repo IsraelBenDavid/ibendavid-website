@@ -126,15 +126,16 @@ try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { docu
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/index.css?v=8">
+<link rel="stylesheet" href="static/css/index.css?v=9">
 <link rel="stylesheet" href="static/css/intro.css?v=1">
 <script defer src="static/js/util.js?v=1"></script>
-<script defer src="static/js/site.js?v=7"></script>
+<script defer src="static/js/site.js?v=8"></script>
 <script defer src="static/js/traj.js?v=1"></script>
 <script defer src="static/js/stepper.js?v=5"></script>
 <script defer src="static/js/method.js?v=4"></script>
 <script defer src="static/js/v2s.js?v=5"></script>
 <script defer src="static/js/compare.js?v=5"></script>
+<script defer src="static/js/scores.js?v=1"></script>
 <script defer src="static/js/intro.js?v=1"></script>
 </head>
 <body>
@@ -468,6 +469,114 @@ try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { docu
       </div>
     </div>
     <p class="cmp-fine">Wan 2.1. DissolveStereo&dagger; is DissolveStereo run on our backbone. Every method runs at the same disparity setting. The sentences are from the captions of the paper's figures.</p>
+  </div>
+</section>
+
+<!-- quantitative comparison: the tables below hold every value; static/js/scores.js reads the plotted ones from them -->
+<section class="samples scores-sec" id="scores">
+  <div class="wrap-wide">
+    <div class="samples-head">
+      <p class="kicker">Comparisons</p>
+      <h2>Quantitative comparison</h2>
+      <p class="lead">Scores from the paper's tables at its four maximum-disparity settings, with Wan&nbsp;2.1 as our backbone. DissolveStereo&dagger; is our adaptation of DissolveStereo to Wan&nbsp;2.1, run on our left videos. In both charts, lower is better.</p>
+    </div>
+    <div class="sc-grid">
+      <div class="sc-col" data-sc="t2s">
+        <h3 class="sc-title">Text-to-stereo</h3>
+        <p class="sc-sub">Stereo quality, scored by iSQoE &middot; 100 prompts</p>
+        <ul class="sc-key" aria-hidden="true" hidden><li class="o"><i></i>StereoGraft (ours)</li><li class="d"><i></i>DissolveStereo&dagger;</li><li class="b"><i></i>Other baselines</li></ul>
+        <figure class="sc-fig">
+          <div class="sc-plot" tabindex="0" role="group" aria-label="Line chart of iSQoE, lower is better, for five methods at 16, 20, 24 and 30 percent disparity. The vertical axis starts at 0.65. Left and right arrow keys read the values; the table below lists every number." aria-describedby="sc-cap-t2s"></div>
+          <figcaption class="sc-cap" id="sc-cap-t2s"><strong>StereoGraft has the best (lowest) iSQoE at all four settings</strong>, and its lead over DissolveStereo&dagger; grows with disparity, from 0.0104 at 16% to 0.0159 at 30%. It also has the best right-view imaging and aesthetic quality (IQ, AQ) at every setting. On MEt3R, the inconsistency between the two views, which this chart does not plot, DissolveStereo&dagger; is slightly lower at every setting (10.669 against 10.946 at 30%).</figcaption>
+        </figure>
+        <p class="sr-only" aria-live="polite" data-sc-live></p>
+        <details class="sc-table"><summary>All six metrics</summary><div class="sc-tw">
+<table data-sc-table="t2s">
+<thead><tr><th scope="col">Method</th><th scope="col">iSQoE&nbsp;↓</th><th scope="col">MEt3R&nbsp;↓</th><th scope="col">CLIP-F&nbsp;↑</th><th scope="col">IQ&nbsp;↑</th><th scope="col">TF&nbsp;↑</th><th scope="col">AQ&nbsp;↑</th></tr></thead>
+<tbody data-s="16">
+<tr class="grp"><th colspan="7" scope="rowgroup"><span>Disparity 16% of width</span></th></tr>
+<tr data-m="StereoGraft (ours)"><th scope="row">StereoGraft (ours)</th><td data-k="iSQoE" class="best">0.6627</td><td data-k="MEt3R">8.140</td><td data-k="CLIP-F">97.46</td><td data-k="IQ" class="best">0.667</td><td data-k="TF">0.991</td><td data-k="AQ" class="best">0.550</td></tr>
+<tr data-m="DissolveStereo†"><th scope="row">DissolveStereo&dagger;</th><td data-k="iSQoE">0.6731</td><td data-k="MEt3R" class="best">7.925</td><td data-k="CLIP-F" class="best">97.48</td><td data-k="IQ">0.666</td><td data-k="TF">0.990</td><td data-k="AQ">0.538</td></tr>
+<tr data-m="DissolveStereo"><th scope="row">DissolveStereo</th><td data-k="iSQoE">0.6828</td><td data-k="MEt3R">12.326</td><td data-k="CLIP-F">96.16</td><td data-k="IQ">0.622</td><td data-k="TF">0.970</td><td data-k="AQ">0.521</td></tr>
+<tr data-m="SVG"><th scope="row">SVG</th><td data-k="iSQoE">0.7737</td><td data-k="MEt3R">12.098</td><td data-k="CLIP-F">94.84</td><td data-k="IQ">0.637</td><td data-k="TF">0.990</td><td data-k="AQ">0.478</td></tr>
+<tr data-m="StereoCrafter"><th scope="row">StereoCrafter</th><td data-k="iSQoE">0.7934</td><td data-k="MEt3R">22.466</td><td data-k="CLIP-F">88.81</td><td data-k="IQ">0.582</td><td data-k="TF" class="best">0.993</td><td data-k="AQ">0.462</td></tr>
+</tbody>
+<tbody data-s="20">
+<tr class="grp"><th colspan="7" scope="rowgroup"><span>Disparity 20% of width</span></th></tr>
+<tr data-m="StereoGraft (ours)"><th scope="row">StereoGraft (ours)</th><td data-k="iSQoE" class="best">0.6682</td><td data-k="MEt3R">9.186</td><td data-k="CLIP-F" class="best">97.21</td><td data-k="IQ" class="best">0.666</td><td data-k="TF">0.990</td><td data-k="AQ" class="best">0.548</td></tr>
+<tr data-m="DissolveStereo†"><th scope="row">DissolveStereo&dagger;</th><td data-k="iSQoE">0.6805</td><td data-k="MEt3R" class="best">8.751</td><td data-k="CLIP-F">97.14</td><td data-k="IQ">0.659</td><td data-k="TF">0.990</td><td data-k="AQ">0.537</td></tr>
+<tr data-m="DissolveStereo"><th scope="row">DissolveStereo</th><td data-k="iSQoE">0.6921</td><td data-k="MEt3R">13.288</td><td data-k="CLIP-F">95.69</td><td data-k="IQ">0.612</td><td data-k="TF">0.970</td><td data-k="AQ">0.515</td></tr>
+<tr data-m="SVG"><th scope="row">SVG</th><td data-k="iSQoE">0.7827</td><td data-k="MEt3R">13.648</td><td data-k="CLIP-F">94.08</td><td data-k="IQ">0.639</td><td data-k="TF">0.989</td><td data-k="AQ">0.473</td></tr>
+<tr data-m="StereoCrafter"><th scope="row">StereoCrafter</th><td data-k="iSQoE">0.8051</td><td data-k="MEt3R">27.345</td><td data-k="CLIP-F">86.99</td><td data-k="IQ">0.562</td><td data-k="TF" class="best">0.993</td><td data-k="AQ">0.442</td></tr>
+</tbody>
+<tbody data-s="24">
+<tr class="grp"><th colspan="7" scope="rowgroup"><span>Disparity 24% of width</span></th></tr>
+<tr data-m="StereoGraft (ours)"><th scope="row">StereoGraft (ours)</th><td data-k="iSQoE" class="best">0.6749</td><td data-k="MEt3R">10.007</td><td data-k="CLIP-F" class="best">97.01</td><td data-k="IQ" class="best">0.659</td><td data-k="TF">0.990</td><td data-k="AQ" class="best">0.547</td></tr>
+<tr data-m="DissolveStereo†"><th scope="row">DissolveStereo&dagger;</th><td data-k="iSQoE">0.6902</td><td data-k="MEt3R" class="best">9.673</td><td data-k="CLIP-F">96.88</td><td data-k="IQ">0.657</td><td data-k="TF">0.990</td><td data-k="AQ">0.532</td></tr>
+<tr data-m="DissolveStereo"><th scope="row">DissolveStereo</th><td data-k="iSQoE">0.7012</td><td data-k="MEt3R">14.412</td><td data-k="CLIP-F">95.28</td><td data-k="IQ">0.605</td><td data-k="TF">0.971</td><td data-k="AQ">0.505</td></tr>
+<tr data-m="SVG"><th scope="row">SVG</th><td data-k="iSQoE">0.7893</td><td data-k="MEt3R">15.539</td><td data-k="CLIP-F">93.31</td><td data-k="IQ">0.627</td><td data-k="TF">0.989</td><td data-k="AQ">0.461</td></tr>
+<tr data-m="StereoCrafter"><th scope="row">StereoCrafter</th><td data-k="iSQoE">0.8137</td><td data-k="MEt3R">33.613</td><td data-k="CLIP-F">84.22</td><td data-k="IQ">0.521</td><td data-k="TF" class="best">0.993</td><td data-k="AQ">0.411</td></tr>
+</tbody>
+<tbody data-s="30">
+<tr class="grp"><th colspan="7" scope="rowgroup"><span>Disparity 30% of width</span></th></tr>
+<tr data-m="StereoGraft (ours)"><th scope="row">StereoGraft (ours)</th><td data-k="iSQoE" class="best">0.6824</td><td data-k="MEt3R">10.946</td><td data-k="CLIP-F" class="best">96.62</td><td data-k="IQ" class="best">0.661</td><td data-k="TF">0.990</td><td data-k="AQ" class="best">0.543</td></tr>
+<tr data-m="DissolveStereo†"><th scope="row">DissolveStereo&dagger;</th><td data-k="iSQoE">0.6983</td><td data-k="MEt3R" class="best">10.669</td><td data-k="CLIP-F">96.42</td><td data-k="IQ">0.652</td><td data-k="TF">0.990</td><td data-k="AQ">0.527</td></tr>
+<tr data-m="DissolveStereo"><th scope="row">DissolveStereo</th><td data-k="iSQoE">0.7133</td><td data-k="MEt3R">16.153</td><td data-k="CLIP-F">94.53</td><td data-k="IQ">0.595</td><td data-k="TF">0.971</td><td data-k="AQ">0.495</td></tr>
+<tr data-m="SVG"><th scope="row">SVG</th><td data-k="iSQoE">0.7983</td><td data-k="MEt3R">18.063</td><td data-k="CLIP-F">92.06</td><td data-k="IQ">0.618</td><td data-k="TF">0.988</td><td data-k="AQ">0.453</td></tr>
+<tr data-m="StereoCrafter"><th scope="row">StereoCrafter</th><td data-k="iSQoE">0.8226</td><td data-k="MEt3R">42.416</td><td data-k="CLIP-F">80.55</td><td data-k="IQ">0.459</td><td data-k="TF" class="best">0.994</td><td data-k="AQ">0.375</td></tr>
+</tbody>
+</table>
+</div><p class="sc-tn">iSQoE measures stereo quality and MEt3R the inconsistency between the two views; CLIP-F is the similarity of corresponding left and right frames; IQ, TF and AQ are VBench imaging quality, temporal flickering and aesthetic quality of the right view. MEt3R and CLIP-F are scaled by 100. Bold marks the best score at each setting, as in the paper; ties share it.</p></details>
+      </div>
+      <div class="sc-col" data-sc="v2s">
+        <h3 class="sc-title">Video-to-stereo</h3>
+        <p class="sc-sub">View inconsistency, scored by MEt3R &middot; 50 real Stereo4D clips</p>
+        <ul class="sc-key" aria-hidden="true" hidden><li class="o"><i></i>StereoGraft (ours)</li><li class="d"><i></i>DissolveStereo&dagger;</li><li class="b"><i></i>Other baselines</li></ul>
+        <figure class="sc-fig">
+          <div class="sc-plot" tabindex="0" role="group" aria-label="Line chart of MEt3R times 100, lower is better, for five methods at 16, 20, 24 and 30 percent disparity. Left and right arrow keys read the values; the table below lists every number." aria-describedby="sc-cap-v2s"></div>
+          <figcaption class="sc-cap" id="sc-cap-v2s"><strong>StereoGraft has the best (lowest) MEt3R at all four settings</strong>, 17.6&ndash;22.1% below DissolveStereo&dagger; (6.475 against 7.854 at 30%). It also has the best stereo quality (iSQoE), left&ndash;right similarity (CLIP-F), and right-view imaging and aesthetic quality (IQ, AQ) at every setting.</figcaption>
+        </figure>
+        <p class="sr-only" aria-live="polite" data-sc-live></p>
+        <details class="sc-table"><summary>All six metrics</summary><div class="sc-tw">
+<table data-sc-table="v2s">
+<thead><tr><th scope="col">Method</th><th scope="col">iSQoE&nbsp;↓</th><th scope="col">MEt3R&nbsp;↓</th><th scope="col">CLIP-F&nbsp;↑</th><th scope="col">IQ&nbsp;↑</th><th scope="col">TF&nbsp;↑</th><th scope="col">AQ&nbsp;↑</th></tr></thead>
+<tbody data-s="16">
+<tr class="grp"><th colspan="7" scope="rowgroup"><span>Disparity 16% of width</span></th></tr>
+<tr data-m="StereoGraft (ours)"><th scope="row">StereoGraft (ours)</th><td data-k="iSQoE" class="best">0.6972</td><td data-k="MEt3R" class="best">4.886</td><td data-k="CLIP-F" class="best">97.72</td><td data-k="IQ" class="best">0.595</td><td data-k="TF" class="best">0.986</td><td data-k="AQ" class="best">0.536</td></tr>
+<tr data-m="DissolveStereo†"><th scope="row">DissolveStereo&dagger;</th><td data-k="iSQoE">0.7030</td><td data-k="MEt3R">6.178</td><td data-k="CLIP-F">97.27</td><td data-k="IQ">0.594</td><td data-k="TF" class="best">0.986</td><td data-k="AQ">0.529</td></tr>
+<tr data-m="DissolveStereo"><th scope="row">DissolveStereo</th><td data-k="iSQoE">0.7707</td><td data-k="MEt3R">14.496</td><td data-k="CLIP-F">94.27</td><td data-k="IQ">0.561</td><td data-k="TF">0.931</td><td data-k="AQ">0.441</td></tr>
+<tr data-m="SVG"><th scope="row">SVG</th><td data-k="iSQoE">0.7831</td><td data-k="MEt3R">9.678</td><td data-k="CLIP-F">95.37</td><td data-k="IQ">0.580</td><td data-k="TF" class="best">0.986</td><td data-k="AQ">0.511</td></tr>
+<tr data-m="StereoCrafter"><th scope="row">StereoCrafter</th><td data-k="iSQoE">0.7901</td><td data-k="MEt3R">16.950</td><td data-k="CLIP-F">90.34</td><td data-k="IQ">0.561</td><td data-k="TF">0.984</td><td data-k="AQ">0.503</td></tr>
+</tbody>
+<tbody data-s="20">
+<tr class="grp"><th colspan="7" scope="rowgroup"><span>Disparity 20% of width</span></th></tr>
+<tr data-m="StereoGraft (ours)"><th scope="row">StereoGraft (ours)</th><td data-k="iSQoE" class="best">0.7022</td><td data-k="MEt3R" class="best">5.324</td><td data-k="CLIP-F" class="best">97.37</td><td data-k="IQ" class="best">0.593</td><td data-k="TF" class="best">0.986</td><td data-k="AQ" class="best">0.531</td></tr>
+<tr data-m="DissolveStereo†"><th scope="row">DissolveStereo&dagger;</th><td data-k="iSQoE">0.7081</td><td data-k="MEt3R">6.833</td><td data-k="CLIP-F">96.79</td><td data-k="IQ">0.591</td><td data-k="TF" class="best">0.986</td><td data-k="AQ">0.527</td></tr>
+<tr data-m="DissolveStereo"><th scope="row">DissolveStereo</th><td data-k="iSQoE">0.7743</td><td data-k="MEt3R">15.174</td><td data-k="CLIP-F">93.82</td><td data-k="IQ">0.554</td><td data-k="TF">0.932</td><td data-k="AQ">0.441</td></tr>
+<tr data-m="SVG"><th scope="row">SVG</th><td data-k="iSQoE">0.7920</td><td data-k="MEt3R">11.042</td><td data-k="CLIP-F">94.95</td><td data-k="IQ">0.578</td><td data-k="TF" class="best">0.986</td><td data-k="AQ">0.499</td></tr>
+<tr data-m="StereoCrafter"><th scope="row">StereoCrafter</th><td data-k="iSQoE">0.7967</td><td data-k="MEt3R">20.345</td><td data-k="CLIP-F">89.20</td><td data-k="IQ">0.565</td><td data-k="TF">0.983</td><td data-k="AQ">0.482</td></tr>
+</tbody>
+<tbody data-s="24">
+<tr class="grp"><th colspan="7" scope="rowgroup"><span>Disparity 24% of width</span></th></tr>
+<tr data-m="StereoGraft (ours)"><th scope="row">StereoGraft (ours)</th><td data-k="iSQoE" class="best">0.7058</td><td data-k="MEt3R" class="best">5.590</td><td data-k="CLIP-F" class="best">97.10</td><td data-k="IQ" class="best">0.589</td><td data-k="TF" class="best">0.986</td><td data-k="AQ" class="best">0.530</td></tr>
+<tr data-m="DissolveStereo†"><th scope="row">DissolveStereo&dagger;</th><td data-k="iSQoE">0.7115</td><td data-k="MEt3R">7.053</td><td data-k="CLIP-F">96.51</td><td data-k="IQ">0.587</td><td data-k="TF" class="best">0.986</td><td data-k="AQ">0.521</td></tr>
+<tr data-m="DissolveStereo"><th scope="row">DissolveStereo</th><td data-k="iSQoE">0.7779</td><td data-k="MEt3R">16.198</td><td data-k="CLIP-F">93.33</td><td data-k="IQ">0.551</td><td data-k="TF">0.932</td><td data-k="AQ">0.435</td></tr>
+<tr data-m="SVG"><th scope="row">SVG</th><td data-k="iSQoE">0.7966</td><td data-k="MEt3R">12.131</td><td data-k="CLIP-F">94.41</td><td data-k="IQ">0.573</td><td data-k="TF" class="best">0.986</td><td data-k="AQ">0.502</td></tr>
+<tr data-m="StereoCrafter"><th scope="row">StereoCrafter</th><td data-k="iSQoE">0.8029</td><td data-k="MEt3R">23.261</td><td data-k="CLIP-F">88.33</td><td data-k="IQ">0.562</td><td data-k="TF">0.982</td><td data-k="AQ">0.471</td></tr>
+</tbody>
+<tbody data-s="30">
+<tr class="grp"><th colspan="7" scope="rowgroup"><span>Disparity 30% of width</span></th></tr>
+<tr data-m="StereoGraft (ours)"><th scope="row">StereoGraft (ours)</th><td data-k="iSQoE" class="best">0.7135</td><td data-k="MEt3R" class="best">6.475</td><td data-k="CLIP-F" class="best">96.81</td><td data-k="IQ" class="best">0.588</td><td data-k="TF" class="best">0.986</td><td data-k="AQ" class="best">0.525</td></tr>
+<tr data-m="DissolveStereo†"><th scope="row">DissolveStereo&dagger;</th><td data-k="iSQoE">0.7194</td><td data-k="MEt3R">7.854</td><td data-k="CLIP-F">95.61</td><td data-k="IQ">0.582</td><td data-k="TF" class="best">0.986</td><td data-k="AQ">0.518</td></tr>
+<tr data-m="DissolveStereo"><th scope="row">DissolveStereo</th><td data-k="iSQoE">0.7829</td><td data-k="MEt3R">17.364</td><td data-k="CLIP-F">92.85</td><td data-k="IQ">0.539</td><td data-k="TF">0.932</td><td data-k="AQ">0.428</td></tr>
+<tr data-m="SVG"><th scope="row">SVG</th><td data-k="iSQoE">0.8045</td><td data-k="MEt3R">14.044</td><td data-k="CLIP-F">93.37</td><td data-k="IQ">0.573</td><td data-k="TF" class="best">0.986</td><td data-k="AQ">0.491</td></tr>
+<tr data-m="StereoCrafter"><th scope="row">StereoCrafter</th><td data-k="iSQoE">0.8109</td><td data-k="MEt3R">29.294</td><td data-k="CLIP-F">85.81</td><td data-k="IQ">0.557</td><td data-k="TF">0.983</td><td data-k="AQ">0.444</td></tr>
+</tbody>
+</table>
+</div><p class="sc-tn">iSQoE measures stereo quality and MEt3R the inconsistency between the two views; CLIP-F is the similarity of corresponding left and right frames; IQ, TF and AQ are VBench imaging quality, temporal flickering and aesthetic quality of the right view. MEt3R and CLIP-F are scaled by 100. Bold marks the best score at each setting, as in the paper; ties share it.</p></details>
+      </div>
+    </div>
+    <p class="cmp-fine">Values as printed in the paper's tables. SVG and StereoCrafter run their released models on the same left videos as StereoGraft; DissolveStereo animates the first frame with its own video model, so its scenes can differ. Differences and percentages in the captions are computed from the printed values.</p>
   </div>
 </section>
 

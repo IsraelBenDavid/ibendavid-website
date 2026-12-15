@@ -613,7 +613,8 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) { return; }
-        var id = e.target.id === "v2s" ? "t2s" : e.target.id;       /* both galleries sit under "Results" */
+        /* both galleries sit under "Results"; the quantitative comparison (#scores) sits under "Comparisons" */
+        var id = e.target.id === "v2s" ? "t2s" : e.target.id === "scores" ? "compare" : e.target.id;
         Object.keys(links).forEach(function (k) { links[k].classList.toggle("is-on", k === id); });
       });
     }, { rootMargin: "-45% 0px -54% 0px" });

@@ -101,6 +101,17 @@ To add an example, add its folder with all 30 videos and posters and one entry t
 loads until it is near the viewport, and only the selected pair's two files are requested. "Right view" shows the
 right half of the side-by-side file. The page-wide Anaglyph / Side by side switch also sets this section's view.
 
+### Quantitative comparison
+
+The "Quantitative comparison" section (`<section id="scores">`) has two line charts, text-to-stereo iSQoE and
+video-to-stereo MEt3R. Its data are the two static tables inside the section in `index.html` (`data-sc-table="t2s"` and
+`"v2s"`), copied cell for cell from the paper's `tab_t2s` and `tab_v2s`, with `class="best"` on the paper's best
+(bold) cells. `static/js/scores.js` holds no numbers: it reads the plotted column (`td[data-k="iSQoE"]`,
+`td[data-k="MEt3R"]`) from those tables, shows each cell's text verbatim in the tooltip, and draws nothing (opening
+the table instead) if any of a chart's 20 values is missing or outside its axis. The differences and percentages in
+the two figcaptions are written by hand from the printed values. If the numbers change, edit the table cells and
+those captions together, then bump the `?v=` of anything you touched.
+
 ## Interactive figures
 
 The page has three. All use real data from the paper's runs, precomputed into `static/images/` and `static/data/` by
@@ -124,6 +135,7 @@ the first and last steps, and the anaglyph of the last step is composed from its
 Keyboard:
 - Depth figure: the arrow keys move along the steps, and Page Up / Page Down jump by five.
 - Method figures (when focused): left and right arrows change the step, space plays or pauses, Home and End jump.
+- Score charts (when focused): left and right arrows, Home and End move between the disparity settings; `Esc` hides the readout.
 - `A` and `S` switch every video to anaglyph or side by side.
 - `Esc` closes the video viewer.
 
