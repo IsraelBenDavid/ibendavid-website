@@ -50,7 +50,15 @@ window.SG_CONFIG = {
   // Add an entry per video; the pickers are built from the backbones and resolutions present.
   t2s: [
     { id: "ltx23_1080p_cape_buffalo", backbone: "ltx23", res: "1080p", ar: 1920 / 1088,
-      prompt: "Photorealistic wildlife documentary footage, medium close-up. A single old Cape buffalo stands close to the camera in the centre of the frame, its massive dark head with heavy curved horns meeting in a thick boss in the upper middle of the frame and its chest, continuing down out of the bottom of the frame, well away from the left and right edges. It chews slowly, flicks its ears and turns its head to look around every few seconds. A few metres behind it on the left, a single small thorn bush; far away, a pale golden grassland and low blue hills under big white clouds drifting steadily across the sky. Clean empty pale sky to the right of its head. Soft warm late-afternoon light, sharp skin and horn detail." }
+      prompt: "Photorealistic wildlife documentary footage, medium close-up. A single old Cape buffalo stands close to the camera in the centre of the frame, its massive dark head with heavy curved horns meeting in a thick boss in the upper middle of the frame and its chest, continuing down out of the bottom of the frame, well away from the left and right edges. It chews slowly, flicks its ears and turns its head to look around every few seconds. A few metres behind it on the left, a single small thorn bush; far away, a pale golden grassland and low blue hills under big white clouds drifting steadily across the sky. Clean empty pale sky to the right of its head. Soft warm late-afternoon light, sharp skin and horn detail." },
+    { id: "wan21_480p_umbrella_pond_rain", backbone: "wan21", res: "480p", ar: 832 / 480,
+      prompt: "An old man in a long dark raincoat stands at the edge of a pond very near, seen from behind, holding a big black umbrella, his shoulders and the round umbrella filling the lower middle of the picture, with open water on both sides of him. Rain falls steadily the whole time, drumming on the umbrella and dotting the pond with rings, and again and again he tosses crumbs to a group of ducks that paddle up and dabble at the water in front of him. Behind them, in the middle distance, weeping willows sway beside a small arched stone bridge, and far away misty green hills fade into grey rain clouds. Soft grey rainy light, photorealistic, richly detailed water." },
+    { id: "wan21_480p_hiker_summit_clouds", backbone: "wan21", res: "480p", ar: 832 / 480,
+      prompt: "A hiker in a dark green jacket and a grey wool hat sits on a big flat-topped boulder very near, seen from behind, his head, shoulders and large dark backpack filling the lower middle of the picture, with open air on both sides of him. Again and again the wind tugs at his jacket as he lifts a metal flask, drinks, and slowly turns his head to look along the ridge. Below him, in the middle distance, a rocky ridge with a small stone cairn drops away, and far away a sea of white clouds flows slowly between jagged dark peaks. Clear bright high-mountain light, photorealistic, richly detailed." },
+    { id: "wan21_480p_white_goose_bank", backbone: "wan21", res: "480p", ar: 832 / 480,
+      prompt: "A big white farm goose stands on a grassy river bank very near, its long white neck, orange beak and plump white body filling the lower middle of the picture, with open grass on both sides of it. Again and again it stretches its neck, honks, flaps its wide white wings and preens its feathers, while the grass around it ripples in the breeze. Behind it, in the middle distance, a small wooden footbridge crosses a slow river lined with willows, and far away a village church and green hills lie under soft white clouds drifting slowly. Soft bright morning light, photorealistic, richly detailed feathers." },
+    { id: "wan21_480p_kitchen_bread_dough", backbone: "wan21", res: "480p", ar: 832 / 480,
+      prompt: "A woman in a grey wool sweater with rolled-up sleeves kneads a big ball of bread dough on a small round wooden table very near, seen from the side with her face turned down, her arms, hands and the dough filling the lower middle of the picture, with open space on both sides. Again and again she presses, folds and turns the dough, and small puffs of flour rise from the table. Behind her, in the middle distance, a pot steams on an old iron stove under bunches of dried herbs hanging from the beams of a long farmhouse kitchen, and far away a window at the end of the room looks out onto a snowy garden where snow falls steadily. Soft warm window light, photorealistic, richly detailed." }
   ],
 
   v2s: [
@@ -392,8 +400,6 @@ try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { docu
       <p class="lead">Stereo videos generated from a prompt by unchanged Wan 2.1 and LTX-2.3 models.</p>
     </div>
     <div class="gal-controls">
-      <div class="picker" role="group" aria-label="Video backbone" data-filter="backbone"></div>
-      <div class="picker" role="group" aria-label="Resolution" data-filter="res"></div>
       <div class="seg" role="group" aria-label="View of this section only">
         <button type="button" data-view="ana">Anaglyph</button>
         <button type="button" data-view="sbs">Side by side</button>
@@ -411,7 +417,6 @@ try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { docu
       <p class="lead">Existing videos converted to stereo. Each input is kept as the left view.</p>
     </div>
     <div class="gal-controls">
-      <div class="picker" role="group" aria-label="Video backbone" data-filter="backbone"></div>
       <div class="seg" role="group" aria-label="View of this section only">
         <button type="button" data-view="ana">Anaglyph</button>
         <button type="button" data-view="sbs">Side by side</button>
