@@ -146,4 +146,4 @@ the moon button switches to dark, and the choice is remembered in the browser (`
 ## Notes
 
 - Do not add files or folders whose names start with `_`: the repo has no `.nojekyll`, so GitHub Pages would drop them.
-- The footer keeps the Academic Project Page Template attribution (CC BY-SA 4.0) and credits the APEX page design.
+- The footer keeps the Academic Project Page Template attribution (CC BY-SA 4.0).
