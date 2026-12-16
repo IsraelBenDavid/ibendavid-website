@@ -27,7 +27,6 @@ Everything an author edits is in the `window.SG_CONFIG` block at the top of `ind
 | `venue` | the venue / date line. It stays hidden when empty and `draft` is `false`. |
 | `links` | `paper`, `arxiv`, `code`. An empty URL shows the button disabled. |
 | `bibtex` | the BibTeX entry. The Copy button copies it. |
-| `acknowledgements` | one paragraph. The section is hidden when empty and `draft` is `false`. |
 | `teaser`, `t2s`, `v2s` | the video slots (see below). Add, remove or reorder entries freely. |
 
 Before publishing, also fill in and uncomment the two commented `<head>` blocks: the 1200x630 social card

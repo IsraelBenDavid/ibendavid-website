@@ -621,7 +621,7 @@ summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .cmp-note[hidden] { display: none; }
 .cmp-fine { max-width: 58em; margin: 18px auto 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; text-align: center; }
 
-/* ---------------------------------------------------------------- BibTeX, acknowledgements, footer */
+/* ---------------------------------------------------------------- BibTeX, footer */
 .bib { padding: 56px 0 18px; border-top: 1px solid var(--line); }
 .bib-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .bib h2, .ack h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }

@@ -55,10 +55,6 @@
       else { a.classList.add("is-disabled"); a.setAttribute("aria-disabled", "true"); a.removeAttribute("href"); a.title = "Coming soon"; }
     });
     $("#bib-code").textContent = C.bibtex || "";
-    var ack = $("#ack-text");
-    if (C.acknowledgements) { ack.textContent = C.acknowledgements; }
-    else if (draft) { ack.appendChild(placeholder("Acknowledgements go here.")); }
-    else { $("#acknowledgements").hidden = true; }
   })();
 
   /* ------------------------------------------------------------------ anaglyph title: its second copy (CSS ::after) repeats the text */
