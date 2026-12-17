@@ -1,5 +1,6 @@
 const NAV_LINKS = [
-  { id: 'experience', href: 'index.html', label: 'Experience' },
+  { id: 'publications', href: 'index.html', label: 'Publications' },
+  { id: 'experience', href: 'experience.html', label: 'Experience' },
   { id: 'education', href: 'education.html', label: 'Education' },
   { id: 'projects', href: 'projects.html', label: 'Projects' },
   { id: 'awards', href: 'awards.html', label: 'Hackathons & awards' }
