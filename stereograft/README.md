@@ -29,8 +29,9 @@ Everything an author edits is in the `window.SG_CONFIG` block at the top of `ind
 | `bibtex` | the BibTeX entry. The Copy button copies it. |
 | `teaser`, `t2s`, `v2s` | the video slots (see below). Add, remove or reorder entries freely. |
 
-Before publishing, also fill in and uncomment the two commented `<head>` blocks: the 1200x630 social card
-(`static/images/social-card.jpg`) and the Google Scholar `citation_*` tags.
+The `<head>` also carries the link-preview tags (Open Graph and Twitter, with the 1200x630 social card
+`static/images/social-card.jpg` as an absolute URL) and the Google Scholar `citation_*` tags for arXiv 2612.29130.
+Keep them in step with the config if the title, authors or links change.
 
 ## Videos
 

@@ -12,7 +12,7 @@
      ====================================================================================================== -->
 <script>
 window.SG_CONFIG = {
-  draft: true,
+  draft: false,
 
   authors: [
     // { name: "First Last", url: "https://...", affil: [1, 2], mark: "*" }
@@ -26,16 +26,16 @@ window.SG_CONFIG = {
   venue: "",                         // venue / date line, e.g. "arXiv 2026"; empty hides it once draft is false
 
   links: {                           // empty url -> the button is shown disabled
-    paper: "",                       // PDF
-    arxiv: "",
-    code: ""                         // GitHub repository
+    paper: "https://arxiv.org/pdf/2612.29130",              // PDF
+    arxiv: "https://arxiv.org/abs/2612.29130",
+    code: "https://github.com/IsraelBenDavid/StereoGraft"   // GitHub repository
   },
 
   bibtex:
 "@article{bendavid2026stereograft,\n" +
 "  title   = {StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching},\n" +
 "  author  = {Ben David, Israel and Issachar, Noam and Levy, Matan and Lischinski, Dani},\n" +
-"  journal = {arXiv preprint},\n" +
+"  journal = {arXiv preprint arXiv:2612.29130},\n" +
 "  year    = {2026}\n" +
 "}",
 
@@ -100,27 +100,32 @@ try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { docu
 <link rel="canonical" href="https://www.ibendavid.com/stereograft/">
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 
+<!-- social card (static/images/social-card.jpg, 1200x630): absolute URLs, as link previews require -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="StereoGraft">
 <meta property="og:title" content="StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching">
-<meta property="og:description" content="A frozen video generator samples the left view; the right view branches from its sampling trajectory, without training.">
+<meta property="og:description" content="We turn a frozen text-to-video model into a stereo video generator by branching the right view from the left view's sampling trajectory.">
 <meta property="og:url" content="https://www.ibendavid.com/stereograft/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching">
-<meta name="twitter:description" content="A frozen video generator samples the left view; the right view branches from its sampling trajectory, without training.">
-<!-- PLACEHOLDER (fill before publishing): a 1200x630 social card, then uncomment.
 <meta property="og:image" content="https://www.ibendavid.com/stereograft/static/images/social-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The title StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching, beside a red-cyan anaglyph frame of a generated stereo video of a knight statue.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching">
+<meta name="twitter:description" content="We turn a frozen text-to-video model into a stereo video generator by branching the right view from the left view's sampling trajectory.">
 <meta name="twitter:image" content="https://www.ibendavid.com/stereograft/static/images/social-card.jpg">
--->
-<!-- PLACEHOLDER (fill once the arXiv entry exists, then uncomment): Google Scholar / Highwire tags.
+<meta name="twitter:image:alt" content="The title StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching, beside a red-cyan anaglyph frame of a generated stereo video of a knight statue.">
+<!-- Google Scholar / Highwire tags (arXiv 2612.29130, v1 of 17 Dec 2026) -->
 <meta name="citation_title" content="StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching">
-<meta name="citation_author" content="Last, First">
-<meta name="citation_publication_date" content="YYYY/MM/DD">
-<meta name="citation_arxiv_id" content="XXXX.XXXXX">
-<meta name="citation_pdf_url" content="https://arxiv.org/pdf/XXXX.XXXXX">
+<meta name="citation_author" content="Ben David, Israel">
+<meta name="citation_author" content="Issachar, Noam">
+<meta name="citation_author" content="Levy, Matan">
+<meta name="citation_author" content="Lischinski, Dani">
+<meta name="citation_publication_date" content="2026/12/17">
+<meta name="citation_arxiv_id" content="2612.29130">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.29130">
 <meta name="citation_abstract_html_url" content="https://www.ibendavid.com/stereograft/">
--->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
