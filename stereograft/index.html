@@ -28,7 +28,8 @@ window.SG_CONFIG = {
   links: {                           // empty url -> the button is shown disabled
     paper: "https://arxiv.org/pdf/2612.29130",              // PDF
     arxiv: "https://arxiv.org/abs/2612.29130",
-    code: "https://github.com/IsraelBenDavid/StereoGraft"   // GitHub repository
+    code: "https://github.com/IsraelBenDavid/StereoGraft",  // GitHub repository
+    huggingface: "https://huggingface.co/papers/2612.29130" // Hugging Face paper page
   },
 
   bibtex:
@@ -192,6 +193,10 @@ try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { docu
         <a class="btn" data-link="code" href="#">
           <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5M13 4l-2 16"/></svg>
           Code
+        </a>
+        <a class="btn" data-link="huggingface" href="#">
+          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.5v.5M15.5 9.5v.5M7.5 13.5c1 5 8 5 9 0z"/></svg>
+          Hugging Face
         </a>
       </div>
     </div>
