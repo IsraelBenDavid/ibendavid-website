@@ -169,6 +169,16 @@ summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .btn:hover { text-decoration: none; background: var(--btn-hover); }
 .btn.is-disabled { pointer-events: none; opacity: 0.45; }
 .btn-icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.btn-icon.brand { width: 1.15em; height: 1.15em; fill: currentColor; stroke: none; }
+@media (max-width: 520px) {   /* phones: all four buttons on one line */
+  .links { gap: 6px; }
+  .btn { gap: 5px; padding: 11px 9px; font-size: 13px; white-space: nowrap; }
+  .btn-icon:not(.brand) { display: none; }
+}
+@media (max-width: 350px) {
+  .links { gap: 4px; }
+  .btn { padding: 11px 6px; font-size: 12px; }
+}
 
 /* ---------------------------------------------------------------- anaglyph title and top-bar wordmark
    Both are printed as a real red-cyan anaglyph of themselves, in the convention of the page's videos (red channel =
