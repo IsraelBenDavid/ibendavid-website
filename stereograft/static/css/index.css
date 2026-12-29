@@ -170,14 +170,18 @@ summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .btn.is-disabled { pointer-events: none; opacity: 0.45; }
 .btn-icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
 .btn-icon.brand { width: 1.15em; height: 1.15em; fill: currentColor; stroke: none; }
-@media (max-width: 520px) {   /* phones: all four buttons on one line */
+@media (max-width: 570px) {   /* phones: all four buttons on one line */
   .links { gap: 6px; }
   .btn { gap: 5px; padding: 11px 9px; font-size: 13px; white-space: nowrap; }
   .btn-icon:not(.brand) { display: none; }
 }
-@media (max-width: 350px) {
+@media (max-width: 370px) {
   .links { gap: 4px; }
   .btn { padding: 11px 6px; font-size: 12px; }
+}
+@media (max-width: 335px) {
+  .links { gap: 3px; }
+  .btn { gap: 4px; padding: 11px 5px; }
 }
 
 /* ---------------------------------------------------------------- anaglyph title and top-bar wordmark

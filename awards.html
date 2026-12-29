@@ -59,6 +59,27 @@
     .links{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px}
     .links a{display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:inherit; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:#fff}
     .links a:hover{background:var(--card)}
+    /* Small screens: the four header buttons stay on one line; "Google Scholar" shows as "Scholar" (full name stays for screen readers) */
+    @media (max-width: 730px) {
+      .links{gap:8px}
+      .links a{gap:6px; padding:8px; font-size:14px; white-space:nowrap}
+      .links svg{flex:none}
+      .links .lbl{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+    }
+    @media (max-width: 420px) {
+      .links{gap:6px}
+      .links a{gap:4px; padding:9px 6px; font-size:13px}
+      .links svg{width:14px; height:14px}
+    }
+    @media (max-width: 370px) {
+      .links{gap:4px}
+      .links a{padding:9px 5px; font-size:12px}
+    }
+    @media (max-width: 330px) {
+      .links{gap:3px}
+      .links a{gap:3px; padding:9px 4px}
+      .links svg{width:12px; height:12px}
+    }
 
     /* Sticky section nav */
     .section-nav{position:sticky; top:0; background:rgba(255,255,255,.9); backdrop-filter:saturate(180%) blur(8px);
